@@ -109,4 +109,11 @@
 
 <footer><div class="foot"><div>ELIM G BRIDGE · 좋은 만남 · 좋은 연결 · 좋은 연합 · 좋은 시너지</div><div><a href="/network/">네트워크</a> · <a href="/about/">소개</a> · <a href="/global/">Global</a> · <a href="/contact/">문의</a></div></div></footer>
 <script src="/assets/js/platform-v3.js"></script>
+<style>#dalbofab{position:fixed;right:12px;bottom:84px;z-index:9996;display:flex;align-items:center;gap:8px;text-decoration:none}
+#dalbofab img{width:64px;height:64px;border-radius:50%;border:3px solid #e8c170;box-shadow:0 6px 18px rgba(0,0,0,.35);background:#f3e5cb;animation:dalboBob 2.6s ease-in-out infinite}
+#dalbofab span{background:#fff;color:#0b1626;font-weight:900;font-size:.8rem;padding:.45rem .7rem;border-radius:14px 14px 4px 14px;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap}
+@keyframes dalboBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(max-width:480px){#dalbofab img{width:56px;height:56px}#dalbofab span{font-size:.74rem}}</style>
+<a id="dalbofab" href="/dalbo" aria-label="달보의 안내 영상 보기"><span id="dalbobub">안녕하세요, 달보예요! 🦦</span><img src="/dalbo-face.png" alt="달보"></a>
+<script>if(innerWidth<600)setTimeout(function(){var b=document.getElementById('dalbobub');if(b)b.style.display='none'},7000)</script>
 </body></html>
