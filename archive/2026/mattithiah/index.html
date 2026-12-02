@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오늘의 맛디댜 | 엘림G 글로컬 선교 아카이브</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;800&family=Noto+Sans+KR:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+/* 레이아웃: 어두운 표지 → 밝은 본문 장(章) → 가로 스크롤 삽화 갤러리. 황동색 포인트 */
+:root{
+  --bg:#f4f2ec; --surface:#ffffff; --ink:#1b1f2a; --muted:#6a6f7c; --line:#d9d6cc;
+  --brass:#8a6a2f; --brass-soft:#b8964f; --deep:#10131c; --deep-ink:#f1ece0;
+  --serif:"Noto Serif KR","Batang",serif; --sans:"Noto Sans KR","Pretendard","Malgun Gothic",system-ui,sans-serif; --disp:"Cormorant Garamond",Georgia,serif;
+  --fs:17px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1218;--surface:#171b25;--ink:#ece7da;--muted:#a1a4ad;--line:#2b3040;--brass:#d2ac62;--brass-soft:#b8964f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1218;--surface:#171b25;--ink:#ece7da;--muted:#a1a4ad;--line:#2b3040;--brass:#d2ac62;--brass-soft:#b8964f;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:var(--fs);line-height:1.9;font-weight:400;word-break:keep-all;-webkit-font-smoothing:antialiased}
+h1,h2,h3,blockquote,.serif{font-family:var(--serif);word-break:keep-all}
+h2,h3{text-wrap:balance}
+p{margin:.8em 0;max-width:38em}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+button{font:inherit;cursor:pointer;color:inherit}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--brass-soft),#e8cf93);z-index:50}
+
+/* 표지 */
+.cover{position:relative;background:var(--deep);color:var(--deep-ink);overflow:hidden;isolation:isolate}
+.cover::before{content:"";position:absolute;inset:0;background:url("assets/0a10b3b197d47ece.webp") center/cover;opacity:.32;z-index:-2;transform:scale(1.04)}
+.cover::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 78% 20%,rgba(184,150,79,.28),transparent 55%),linear-gradient(180deg,rgba(16,19,28,.55),var(--deep) 96%)}
+.cover-in{max-width:1180px;margin:auto;padding:28px max(5vw,20px) 64px}
+.mast{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.72rem;letter-spacing:.22em;border-bottom:1px solid rgba(241,236,224,.22);padding-bottom:16px;color:#cbbf9f}
+.cover-body{padding:clamp(48px,11vw,150px) 0 20px;display:grid;gap:22px}
+.kicker{font-family:var(--disp);font-style:italic;font-size:1.25rem;color:var(--brass-soft);letter-spacing:.06em}
+.cover h1{margin:0;font-weight:800;font-size:clamp(3.6rem,13vw,10rem);line-height:1.05;letter-spacing:-.05em}
+.cover h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px #d2ac62}
+.sub{font-family:var(--serif);font-size:clamp(1.2rem,2.6vw,1.9rem);line-height:1.6;max-width:22em;color:#e7dfcc}
+.meta{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:.88rem;color:#cbbf9f;margin-top:8px}
+.meta b{color:#f1ece0;font-weight:500}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:13px 24px;border:1px solid var(--brass-soft);color:#f1ece0;text-decoration:none;letter-spacing:.08em;font-size:.88rem;transition:.25s}
+.cta:hover{background:var(--brass-soft);color:#10131c}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:52px;border-top:1px solid rgba(241,236,224,.22)}
+.facts div{padding:18px 0 0;text-align:left}
+.facts b{display:block;font:700 2.6rem/1 var(--disp);color:var(--brass-soft)}
+.facts span{font-size:.8rem;color:#cbbf9f;letter-spacing:.1em}
+
+/* 내비 */
+nav.bar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px max(3vw,14px);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav.bar strong{font:700 1.15rem var(--serif);color:var(--brass);letter-spacing:-.03em}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.btn{background:transparent;border:1px solid var(--line);padding:7px 13px;border-radius:999px;font-size:.78rem;transition:.2s}
+.btn:hover{border-color:var(--brass);color:var(--brass)}
+
+main{max-width:1120px;margin:auto;padding:0 max(5vw,20px)}
+section{padding:clamp(64px,9vw,120px) 0;border-bottom:1px solid var(--line);scroll-margin-top:56px}
+section:last-of-type{border-bottom:0}
+.chap{display:flex;align-items:baseline;gap:16px;margin-bottom:10px}
+.chap i{font:italic 500 clamp(3rem,7vw,5.5rem)/1 var(--disp);color:var(--brass-soft);opacity:.85}
+.chap span{font-size:.72rem;letter-spacing:.24em;color:var(--brass);font-weight:700}
+h2{font-weight:800;font-size:clamp(1.9rem,4.4vw,3.4rem);line-height:1.3;letter-spacing:-.05em;margin:.1em 0 .8em}
+h3{font-size:1.3rem;margin:.3em 0;letter-spacing:-.03em}
+.byline{border-left:2px solid var(--brass);padding-left:14px;color:var(--muted);margin:0 0 34px;font-size:.92rem}
+.lead{font-family:var(--serif);font-size:1.35em;line-height:1.7;letter-spacing:-.035em}
+.dropcap::first-letter{float:left;font:800 4.4rem/.85 var(--serif);color:var(--brass);padding:.08em .12em 0 0}
+.note{font-size:.78rem;color:var(--muted);line-height:1.7;margin-top:14px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,60px);align-items:center;margin:26px 0}
+.split.rev>:first-child{order:2}
+figure{margin:0}
+.photo{position:relative}
+.photo img{width:100%;height:auto;border-radius:4px;box-shadow:0 22px 50px -24px rgba(0,0,0,.5);cursor:zoom-in}
+.photo.frame::before{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--brass-soft);border-radius:4px;z-index:-1}
+figcaption{font-size:.78rem;color:var(--muted);margin-top:12px;letter-spacing:.02em}
+blockquote{margin:28px 0;padding:6px 0 6px 24px;border-left:3px solid var(--brass);font-size:1.4em;line-height:1.65;font-weight:600;letter-spacing:-.04em}
+cite{display:block;font:400 .74rem var(--sans);font-style:normal;color:var(--muted);letter-spacing:.06em;margin-top:8px}
+.pull{background:var(--deep);color:#f1ece0;text-align:center;padding:clamp(34px,6vw,70px) 24px;margin:48px 0;font:800 clamp(1.5rem,3.4vw,2.6rem)/1.5 var(--serif);letter-spacing:-.04em;position:relative}
+.pull::before{content:"“";position:absolute;top:-6px;left:50%;transform:translateX(-50%);font:700 6rem/1 var(--disp);color:var(--brass-soft);opacity:.6}
+.pull cite{color:#bcae8a}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:34px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--brass);padding:24px 22px}
+.card small{font-size:.7rem;letter-spacing:.2em;color:var(--brass);font-weight:700}
+.card p{font-size:.94rem;margin:.5em 0 0;line-height:1.8}
+
+/* 삽화 갤러리 */
+.story{margin:40px 0;padding-top:20px;border-top:1px solid var(--line)}
+.story-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.label{font-size:.72rem;letter-spacing:.2em;color:var(--brass);font-weight:700}
+.arrows{display:flex;gap:6px}
+.arrows .btn{width:36px;height:36px;padding:0;display:grid;place-items:center}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 0 10px;scrollbar-width:thin}
+.rail figure{flex:0 0 min(86%,640px);min-width:0;scroll-snap-align:start}
+.rail img{width:100%;height:auto;border-radius:8px;cursor:zoom-in;border:1px solid var(--line);transition:transform .35s}
+.rail img:hover{transform:translateY(-3px)}
+.rail figcaption b{color:var(--ink);font-weight:500}
+
+
+.mini-toc{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 10px}
+.mini-toc a{display:flex;gap:8px;align-items:baseline;padding:7px 15px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:.85rem;background:var(--surface);transition:.2s}
+.mini-toc a:hover{border-color:var(--brass);color:var(--brass)}
+.mini-toc i{font:italic 700 1rem var(--disp);color:var(--brass)}
+.sermon{max-width:700px;margin:50px auto 0}
+.sermon p{max-width:none;font-size:1.06em;line-height:2.02}
+.ch{padding:56px 0 24px;border-top:1px solid var(--line);scroll-margin-top:60px}
+.ch:first-child{border-top:0;padding-top:10px}
+.ch-n{font:italic 600 1.15rem var(--disp);color:var(--brass);letter-spacing:.14em;text-transform:uppercase}
+.ct{font:800 clamp(1.55rem,3.6vw,2.35rem)/1.4 var(--serif);letter-spacing:-.045em;margin:.2em 0 1em}
+.sermon strong{font-weight:700;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--brass-soft) 38%,transparent) 0)}
+.plate{margin:38px -48px}
+.plate img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;box-shadow:0 24px 50px -30px rgba(0,0,0,.55)}
+.plate figcaption{text-align:center}
+.sermon blockquote{font-size:1.2em;margin:34px 0}
+.sermon .pull{font-size:clamp(1.25rem,2.6vw,1.8rem);padding:clamp(30px,5vw,52px) 26px;margin:38px 0}
+.scripture{margin:38px 0;padding:34px;background:var(--deep);color:#f6f0e0;border-radius:10px;border:1px solid var(--brass-soft);position:relative;overflow:hidden}
+.scripture::after{content:"";position:absolute;right:-50px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(210,172,98,.28),transparent 70%)}
+.scripture .sc-l{font-size:.72rem;letter-spacing:.24em;color:#d2ac62;font-weight:700}
+.scripture p{font:600 clamp(1.2rem,2.6vw,1.6rem)/1.7 var(--serif);margin:.5em 0;color:#fff}
+.scripture mark{background:none;color:#e8cf93;text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:1px}
+.scripture small{color:#bcae8a;font-size:.8rem}
+.voice{margin:38px 0;padding:34px 28px;text-align:center;background:linear-gradient(160deg,#241a10,#10131c);color:#f6f0e0;border-radius:10px;border:1px solid var(--brass-soft)}
+.voice span{font-size:.7rem;letter-spacing:.28em;color:#d2ac62;font-weight:700}
+.voice p{font:600 clamp(1.15rem,2.5vw,1.55rem)/1.75 var(--serif)!important;margin:.7em 0 0;color:#fff}
+.closing{font:700 1.2em/1.9 var(--serif)!important;letter-spacing:-.03em}
+@media(max-width:860px){.plate{margin:30px 0}}
+@media(max-width:760px){.ch{padding-top:44px}.scripture,.voice{padding:26px 20px}}
+
+.player{margin:34px 0 8px;padding:22px 24px;background:var(--deep);color:#f1ece0;border-radius:12px;border:1px solid var(--brass-soft)}
+.pl-h{display:flex;justify-content:space-between;gap:10px;font-size:.72rem;letter-spacing:.2em;color:#d2ac62;font-weight:700}
+.pl-m{display:flex;align-items:center;gap:16px;margin:14px 0 6px}
+.play{flex:0 0 52px;height:52px;border-radius:50%;border:0;background:var(--brass-soft);color:#10131c;font-size:1.1rem}
+.play:hover{background:#e8cf93}
+.seek{flex:1;min-width:0}
+.seek input{margin:0;padding:0;max-width:none;border:0;background:none;accent-color:#d2ac62;height:22px}
+.tm{display:flex;justify-content:space-between;font-size:.75rem;color:#bcae8a;font-variant-numeric:tabular-nums}
+.pl-ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pl-ch button{background:transparent;border:1px solid #4a4330;color:#e6dcc4;border-radius:999px;padding:5px 12px;font-size:.76rem}
+.pl-ch button:hover,.pl-ch button.on{border-color:#d2ac62;color:#10131c;background:#d2ac62}
+.listen{display:inline-flex;align-items:center;gap:8px;margin:0 0 26px;padding:8px 16px;border:1px solid var(--brass);border-radius:999px;background:transparent;color:var(--brass);font-size:.8rem;letter-spacing:.02em}
+.listen:hover,.listen.on{background:var(--brass);color:var(--bg)}
+.listen small{opacity:.75;font-size:.72rem}
+.scripture .listen{border-color:#d2ac62;color:#d2ac62;margin:10px 0 0}
+.scripture .listen:hover,.scripture .listen.on{background:#d2ac62;color:#10131c}
+#mini{position:fixed;left:50%;bottom:16px;transform:translate(-50%,120px);z-index:45;display:flex;align-items:center;gap:12px;max-width:min(560px,94vw);width:100%;padding:9px 14px;background:rgba(16,19,28,.94);backdrop-filter:blur(10px);color:#f1ece0;border:1px solid var(--brass-soft);border-radius:999px;transition:transform .3s}
+#mini.show{transform:translate(-50%,0)}
+#mini .play{flex:0 0 36px;height:36px;font-size:.8rem}
+#mini span{flex:1;min-width:0;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mini .btn{color:#f1ece0;border-color:#4a4330;padding:4px 10px}
+/* 보고 */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:30px 0;border-block:1px solid var(--line);padding:26px 0;text-align:center}
+.stats b{display:block;font:700 clamp(3rem,7vw,5rem)/1.1 var(--disp);color:var(--brass)}
+.stats span{font-size:.82rem;letter-spacing:.12em;color:var(--muted)}
+.timeline{margin:10px 0}
+.timeline>div{display:grid;grid-template-columns:120px 1fr;gap:22px;padding:18px 0;border-bottom:1px solid var(--line);position:relative}
+.timeline time{font:700 1.5rem var(--disp);color:var(--brass)}
+.timeline h3,.timeline p{margin:0}
+.timeline p{font-size:.88rem;color:var(--muted)}
+details{border:1px solid var(--line);background:var(--surface);padding:14px 18px;margin:24px 0;border-radius:6px}
+summary{cursor:pointer;color:var(--brass);font-weight:500}
+details figure{margin-top:16px}
+.big{font:800 clamp(2rem,5vw,3.2rem)/1.3 var(--serif);margin:.1em 0}
+.names{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0;padding:0;list-style:none}
+.names li{padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:.88rem;background:var(--surface)}
+
+
+/* 묵상 */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+label{display:block;font-size:.85rem;margin:18px 0;color:var(--muted)}
+input,textarea{display:block;width:100%;max-width:640px;margin-top:6px;background:var(--surface);color:var(--ink);border:1px solid var(--line);padding:13px;font:inherit;border-radius:6px}
+.gallery-all{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:20px}
+.gallery-all img{aspect-ratio:16/9;object-fit:cover;border-radius:5px;cursor:zoom-in;border:1px solid var(--line);transition:.25s}
+.gallery-all img:hover{transform:scale(1.04);border-color:var(--brass)}
+footer{background:var(--deep);color:#e9dfc9;text-align:center;padding:60px 20px}
+footer .serif{font-size:1.4rem;letter-spacing:.06em}
+footer small{display:block;margin-top:14px;color:#a89a76;font-size:.76rem;letter-spacing:.06em}
+
+/* 목차·확대 */
+dialog{border:0;padding:0;background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgba(5,6,10,.82)}
+#toc-d{width:min(440px,92vw);max-height:90vh;overflow:auto;padding:26px;border-radius:10px;border:1px solid var(--line)}
+#toc-d a{display:flex;gap:14px;padding:12px 4px;border-bottom:1px solid var(--line);text-decoration:none}
+#toc-d a:hover{color:var(--brass)}
+#toc-d a i{font:italic 600 1.2rem var(--disp);color:var(--brass);min-width:32px}
+#lb{max-width:96vw;max-height:96vh;background:#0b0d12;color:#f1ece0;border-radius:10px;padding:14px;width:min(1100px,96vw)}
+#lb img{margin:auto;max-height:76vh;max-width:100%;object-fit:contain}
+#lb .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font-size:.82rem;color:#bcae8a}
+#lb .nv{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px}
+#lb .btn{color:#f1ece0;border-color:#4a4330}
+#lb p{margin:0;text-align:center;font-size:.85rem;color:#d8cdb2;max-width:none;flex:1}
+
+@media(max-width:760px){
+  .split,.three{grid-template-columns:1fr}.split.rev>:first-child{order:0}
+  .facts div b{font-size:2rem}.timeline>div{grid-template-columns:92px 1fr;gap:12px}
+  nav.bar strong{display:none}nav.bar{justify-content:center}.photo.frame::before{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{nav.bar,#progress,.arrows,.chips,dialog,details:not([open]) figure{display:none}.cover{background:#fff;color:#000}.cover::before,.cover::after{display:none}.rail{flex-wrap:wrap;overflow:visible}}
+.council-link{text-decoration:none;white-space:nowrap}.home-footer{display:inline-block;margin:20px 0;color:#e9dfc9;text-decoration:none;border:1px solid #b8964f;padding:8px 18px;border-radius:999px}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="cover">
+ <div class="cover-in">
+  <div class="mast"><span>GIMHAE MIGRANT MISSION COUNCIL</span><span>2026 · 12 · 02 &nbsp;/&nbsp; SPECIAL ISSUE</span></div>
+  <div class="cover-body">
+   <div class="kicker">Premium Digital Edition</div>
+   <h1>오늘의<span>맛디댜</span></h1>
+   <p class="sub">성전 구석의 화덕에서 김해의 골목길까지</p>
+   <div class="meta"><span><b>2026 정기총회 기념 매거진</b></span><span>2026년 12월 2일 수요일 오전 10시</span><span>김해제일교회</span></div>
+   <div><a class="cta" href="#message">말씀 속으로 들어가기 ↓</a> <a class="cta" href="https://elimg.kr/">엘림G 홈페이지 ↗</a></div>
+  </div>
+  <div class="facts"><div><b>6</b><span>SERMON CHAPTERS</span></div><div><b>20</b><span>ILLUSTRATIONS</span></div><div><b>9</b><span>PHOTOGRAPHS</span></div></div>
+ </div>
+</header>
+
+<nav class="bar">
+ <strong>오늘의 맛디댜</strong>
+ <div class="tools">
+  <a class="btn council-link" href="https://elimg.kr/">엘림G 홈페이지 ↗</a>
+  <button class="btn" id="toc">목차</button>
+  <button class="btn" id="theme">주간 / 야간</button>
+  <button class="btn" id="minus" aria-label="글자 작게">가−</button>
+  <button class="btn" id="plus" aria-label="글자 크게">가+</button>
+ </div>
+</nav>
+
+<main>
+
+<section id="message">
+ <div class="chap"><i>01</i><span>FULL SERMON</span></div>
+ <h2>성전 구석의 화덕에서<br>김해의 골목길까지</h2>
+ <div class="byline">김신일 담임목사 · 김해제일교회<br>설교 제목: 맛디댜, 전병 굽는 자 · 본문 역대상 9장 31절</div>
+ <div class="split">
+  <figure class="photo frame"><img data-lb alt="김신일 목사의 말씀 선포" loading="lazy" src="assets/7b8980befbb3ba4f.webp"><figcaption>김신일 목사의 말씀 선포</figcaption></figure>
+  <div>
+   <blockquote>고라 자손 살룸의 맏아들 맛디댜라 하는 레위 사람은 전병을 굽는 일을 맡았으며<cite>역대상 9장 31절 · 현장 봉독 본문</cite></blockquote>
+   <p class="lead">하나님은 우리가 무엇을 맡았는가보다, 맡겨진 일을 어떻게 섬기는가를 보십니다.</p>
+  </div>
+ </div>
+ <div class="three"><article class="card"><small>01 · 결단</small><h3>부르심을 따라</h3><p>익숙한 삶을 떠나 하나님 나라를 세우는 길.</p></article><article class="card"><small>02 · 충성</small><h3>평범한 일을 특별하게</h3><p>전병을 굽는 작은 일도 주님께 드리는 섬김입니다.</p></article><article class="card"><small>03 · 위로</small><h3>하나님은 보고 계십니다</h3><p>사람이 알아주지 않아도 하나님은 우리의 수고를 기억하십니다.</p></article></div><p><a class="btn council-link" href="#prayer">핵심 말씀을 읽고 총회 기록으로 이동 ↓</a></p><div class="mini-toc"><a href="#sec-1"><i>I</i>한숨</a><a href="#sec-2"><i>II</i>귀환</a><a href="#sec-3"><i>III</i>맛디댜</a><a href="#sec-4"><i>IV</i>대관령</a><a href="#sec-5"><i>V</i>호명</a><a href="#sec-6"><i>VI</i>결승점</a></div>
+ <div class="player" id="player">
+  <audio id="au" preload="metadata" src="assets/7feacc7499d35403.mp3"></audio>
+  <div class="pl-h"><span>SERMON RECORDING · 현장 설교 녹음</span><span>31:21</span></div>
+  <div class="pl-m"><button class="play" id="pp" aria-label="재생">▶</button><div class="seek"><input type="range" id="seek" min="0" max="1881" value="0" step="1" aria-label="재생 위치"><div class="tm"><span id="t0">0:00</span><span id="t1">31:21</span></div></div></div>
+  <div class="pl-ch" id="chs"><button data-s="25">서론 · 0:25</button><button data-s="170">포로 귀환 · 2:50</button><button data-s="525">맛디댜 · 8:45</button><button data-s="960">사역자의 갈등 · 16:00</button><button data-s="1125">무명한 자 · 18:45</button><button data-s="1325">대관령 · 22:05</button><button data-s="1675">결승점 · 27:55</button><button data-s="1745">기도·축도 · 29:05</button></div>
+ </div>
+ <p class="note">녹음은 포로 귀환 → 맛디댜 → 사역자의 갈등 → 무명한 자 → 대관령 → 결승점 순으로 전해집니다. 아래 원고는 장면별로 정리한 편집본이어서 순서가 다르며, 각 장의 듣기 단추가 해당 대목으로 연결됩니다. 시간 구간은 대략의 위치입니다.</p>
+
+ <div class="sermon">
+
+ <article class="ch" id="sec-1">
+  <div class="ch-n">Chapter I</div>
+  <h3 class="ct">불 꺼지지 않는 김해의 어느 밤,<br>깊어지는 한숨</h3>
+  <button class="listen" data-a="960" data-b="1125" data-l="Ⅰ 사역자의 한숨">▶ 이 대목 설교 듣기 <small>16:00–18:45</small></button>
+  <figure class="plate"><img data-lb alt="오늘의 맛디댜" loading="lazy" src="assets/90c9031c065a1cd6.webp"><figcaption>오늘의 맛디댜 · 설교 묵상 삽화 01</figcaption></figure>
+  <p class="dropcap">사랑하는 동역자 여러분, 차가운 밤바람이 옷깃을 파고드는 늦은 시각입니다. 경남 김해의 공단 어귀, 세월의 흔적이 내려앉은 낡은 상가 2층 이주민 쉼터에는 오늘도 여전히 작은 불빛 하나가 꺼지지 않고 켜져 있습니다. 좁은 책상 위에는 네팔어와 베트남어, 스리랑카어로 빼곡히 적힌 복잡한 비자 서류들과 병원 진료비 영수증들이 수북이 쌓여 있습니다.</p>
+  <p>쉼터를 지키는 사역자는 뻐근한 두 눈을 손등으로 비비며 깊은 한숨을 내쉽니다. 낮 동안 언어와 문화가 달라 억울한 일을 당하거나 작업장에서 다친 이주 노동자들을 대신해 경찰서와 병원, 공장을 발이 닳도록 뛰어다녔습니다. 가진 돈도 아낌없이 퍼주고, 귀한 시간도 퍼주고, 심지어 마음의 감정까지 밑바닥까지 다 긁어 퍼주었건만, 정작 돌아온 것은 때로 섭섭한 오해와 싸늘한 냉대, 그리고 이유조차 알 수 없는 배신감이었습니다.</p>
+  <figure class="plate"><img data-lb alt="기대와 현실" loading="lazy" src="assets/acac1a27faff07bb.webp"><figcaption>기대와 현실 · 설교 묵상 삽화 08</figcaption></figure>
+  <blockquote>“내가 지금 여기서 무엇을 하고 있는 걸까? 사람들은 알아주지도 않고, 대형 교회처럼 화려한 열매나 박수갈채가 있는 것도 아닌데… 내 삶은 그저 무의미하게 소모되고 있는 것은 아닐까?”</blockquote>
+  <p>사역자의 마음속 깊은 곳에서 매일같이 고개를 드는 이 질문은 <strong>‘의미와 무의미 사이의 치열한 갈등’</strong>이었습니다. 당장이라도 손에 쥔 모든 것을 내려놓고 멀리 도망치고 싶은 서러움이 묵직한 돌덩이처럼 가슴을 짓누릅니다.</p>
+  <figure class="plate"><img data-lb alt="의미와 무의미" loading="lazy" src="assets/d4e73a62f005c3b9.webp"><figcaption>의미와 무의미 · 설교 묵상 삽화 12</figcaption></figure>
+ </article>
+
+ <article class="ch" id="sec-2">
+  <div class="ch-n">Chapter II</div>
+  <h3 class="ct">2,500년 전의 데자뷔:<br>안락한 페르시아를 버린 사람들</h3>
+  <button class="listen" data-a="170" data-b="525" data-l="Ⅱ 포로 귀환">▶ 이 대목 설교 듣기 <small>2:50–8:45</small></button>
+  <p>이 차갑고 고단한 현실 앞에서, 오늘 성경 말씀은 2,500년 전 바벨론의 강가로 우리를 데려갑니다.</p>
+  <p>70년이라는 긴 포로 세월이 흘렀습니다. 고향 땅 예루살렘의 숨결을 기억하던 1세대는 이미 세상을 떠났고, 그 땅에 남은 이들은 바벨론과 페르시아에서 태어나 자란 3세, 4세 후손들이었습니다. 이들은 페르시아 제국의 언어와 문화에 완벽히 적응해 번듯한 집을 사고 안정된 직장을 얻었으며, 느헤미야나 에스라처럼 제국의 고위 관리가 되거나 에스더처럼 왕비가 될 만큼 탄탄한 삶의 터전을 일구었습니다.</p>
+  <figure class="plate"><img data-lb alt="바벨론 포로 70년" loading="lazy" src="assets/9cadb4770b437659.webp"><figcaption>바벨론 포로 70년 · 설교 묵상 삽화 03</figcaption></figure>
+  <p>바로 그때, 고향 예루살렘으로 돌아가 무너진 하나님의 성전을 재건하라는 왕의 칙령이 선포됩니다. 그러나 그것은 마냥 기뻐하며 떠날 수 있는 환호의 소풍이 아니었습니다. 평생 일군 안락한 직장과 아파트를 헐값에 처분하고, 통신도 없고 은행도 없고 도로조차 처참히 파괴된 황폐한 폐허로 돌아가야 하는 <strong>‘사느냐 죽느냐의 결단과 헌신’</strong>이었습니다.</p>
+  <figure class="plate"><img data-lb alt="귀환의 무게" loading="lazy" src="assets/d4d092377e8ce122.webp"><figcaption>귀환의 무게 · 설교 묵상 삽화 04</figcaption></figure>
+  <p>특히 성전의 무거운 제사 도구를 나르고, 피 묻은 제단을 닦고, 짐승의 내장과 오물을 치우며 궂은 허드렛일을 도맡아야 했던 레위인들은 더더욱 돌아가기를 주저했습니다. 사람들 앞에 폼 나게 서는 지도자의 자리가 아니라, 아무도 알아주지 않는 험하고 고된 육체노동의 자리였기 때문입니다.</p>
+  <figure class="plate"><img data-lb alt="신앙의 결단" loading="lazy" src="assets/d7cd40a9e66dffde.webp"><figcaption>신앙의 결단 · 설교 묵상 삽화 06</figcaption></figure>
+ </article>
+
+ <article class="ch" id="sec-3">
+  <div class="ch-n">Chapter III</div>
+  <h3 class="ct">화덕 앞의 무명인,<br>그러나 하나님의 책에 새겨진 이름 ‘맛디댜’</h3>
+  <button class="listen" data-a="525" data-b="960" data-l="Ⅲ 맛디댜">▶ 이 대목 설교 듣기 <small>8:45–16:00</small></button>
+  <p class="dropcap">그 모진 결단을 내리고 폐허가 된 예루살렘 성전으로 돌아온 수많은 사람 가운데 한 청년이 있었습니다. 바로 오늘 본문의 주인공 <strong>‘맛디댜(Mattithiah)’</strong>였습니다.</p>
+  <p>역대상 9장은 성전 재건과 예배 회복에 동참한 사람들의 명단을 길게 나열합니다. 그런데 이 족보를 꼼꼼히 읽어 내려가다 보면 기이한 점 하나를 발견하게 됩니다. 성전 문지기, 찬양대원, 성전 기구 관리자 등 수많은 봉사자가 그저 <em>“제사장의 아들 중에 어떤 자는…”</em>, <em>“그중에 어떤 자는…”</em>과 같이 이름 없는 익명의 대명사로 지나갑니다. 그런데 유독 역대상 9장 31절에서 성경 기자의 붓끝이 멈추어 서며 한 사람의 실명을 또렷이 기록합니다.</p>
+  <div class="scripture">
+   <div class="sc-l">역대상 9장 31절</div>
+   <p>“고라 자손 살룸의 맏아들 <mark>맛디댜</mark>라 하는 레위 사람은 전병을 굽는 일을 맡았으며”</p>
+   <small>※ ‘맛디댜’라는 이름의 히브리어 원어 뜻은 <b>‘여호와의 선물(Gift of Yahweh)’</b>입니다.</small>
+   <button class="listen" data-a="0" data-b="25" data-l="현장 본문 봉독">▶ 현장 봉독 듣기 <small>0:00–0:25</small></button>
+  </div>
+  <figure class="plate"><img data-lb alt="역대상 9장 31절" loading="lazy" src="assets/a7207fccc1d02b8a.webp"><figcaption>역대상 9장 31절 · 설교 묵상 삽화 07</figcaption></figure>
+  <figure class="photo"><img data-lb alt="역대상 9장 31절과 함께 전한 말씀" loading="lazy" src="assets/4a979805714bf9fb.webp" style="max-height:620px;width:auto;margin:auto"><figcaption>역대상 9장 31절과 함께 전한 말씀</figcaption></figure>
+  <p>맛디댜가 맡은 일은 성전 한구석 화덕 위 냄비에 기름을 두르고 제사에 쓸 전병(떡)을 부치는 지극히 소박한 노동이었습니다. 우리가 집에서 부침개를 부칠 때 대충 감으로 뒤집어도 아무도 모르는 것처럼, 떡을 굽는 일은 세상적인 명예나 부를 가져다주지도 않고, 대충 해도 전혀 티가 나지 않는 일입니다. 뜨거운 불길 앞에서 온몸에 기름 냄새와 땀을 뒤집어쓰는 고된 자리였습니다.</p>
+  <figure class="plate"><img data-lb alt="이름 없는 사역자" loading="lazy" src="assets/7c1e3f93b86c6a82.webp"><figcaption>이름 없는 사역자 · 설교 묵상 삽화 11</figcaption></figure>
+  <p>그렇다면 천지의 주재이신 하나님께서는 왜 수많은 익명의 일꾼들 가운데 오직 이 떡 굽는 사람의 이름을 지목하여 영원한 성경 말씀에 새겨 넣으셨을까요? 맛디댜는 아무도 주목하지 않는 그 평범하고 하찮아 보이는 일조차, 사람의 눈치를 보며 하는 노동이 아니라 <strong>‘오직 하나님 그분을 위한 거룩한 예배’</strong>로 여겨 온 정성을 다해 충성스럽게 감당했기 때문입니다. 세상의 눈에는 밀가루 반죽이나 만지는 무명한 자였지만, 하나님의 눈에는 성전 한가운데서 가장 거룩하게 빛나는 일꾼이었습니다.</p>
+  <figure class="plate"><img data-lb alt="평범한 일에 충성" loading="lazy" src="assets/213649d0cf36a7b4.webp"><figcaption>평범한 일에 충성 · 설교 묵상 삽화 10</figcaption></figure>
+  <figure class="plate"><img data-lb alt="보이지 않는 섬김" loading="lazy" src="assets/198cdade326b8bd3.webp"><figcaption>보이지 않는 섬김 · 설교 묵상 삽화 09</figcaption></figure>
+ </article>
+
+ <article class="ch" id="sec-4">
+  <div class="ch-n">Chapter IV</div>
+  <h3 class="ct">영하 20도 대관령의 눈물:<br>“내가 너를 다 보고 있다”</h3>
+  <button class="listen" data-a="1325" data-b="1675" data-l="Ⅳ 대관령">▶ 이 대목 설교 듣기 <small>22:05–27:55</small></button>
+  <p class="dropcap">사역의 길목에서 탈진해 홀로 울어본 자만이 맛디댜의 화덕을 진정으로 이해할 수 있습니다.</p>
+  <p>저 역시 스물네 살 초임 전도사 시절, 강원도 대관령 횡계의 매서운 칼바람이 불던 시골 교회에서 겪었던 부끄럽고도 거룩한 밤을 잊을 수 없습니다. 강단 위에서의 멋진 설교나 거창한 목회 상담 대신, 제가 날마다 마주한 현실은 교회 봉고차가 파묻힐 만큼 쏟아지는 폭설을 치우고, 꽁꽁 얼어붙은 재래식 화장실의 오물을 곡괭이로 깨내며, 동상에 걸려 갈라진 손으로 예배당 온풍기 석유통을 나르는 궂은일뿐이었습니다.</p>
+  <figure class="plate"><img data-lb alt="대관령 첫 사역" loading="lazy" src="assets/4c4752fa106042ac.webp"><figcaption>대관령 첫 사역 · 설교 묵상 삽화 13</figcaption></figure>
+  <p>체감온도 영하 20도의 어느 토요일 밤, 어두운 교회 마당에 웅크려 앉아 시린 손으로 석유를 채우는데, 코끝을 찌르는 기름 냄새와 함께 북받쳐 오르는 서러움에 뜨거운 눈물이 왈칵 쏟아졌습니다. <em>‘내가 남들보다 공부를 못했나, 인물이 못났나. 내가 왜 이 추운 밤에 여기서 이러고 있어야 하나. 당장 짐 싸서 도망갈까.’</em></p>
+  <figure class="plate"><img data-lb alt="추운 밤의 서러움" loading="lazy" src="assets/2ce40ec653c6e322.webp"><figcaption>추운 밤의 서러움 · 설교 묵상 삽화 14</figcaption></figure>
+  <p>바로 그 절망의 순간, 하늘로부터 임한 하나님의 세미한 음성이 얼어붙은 청년의 가슴을 깊이 흔들었습니다.</p>
+  <div class="pull">“사랑하는 종아, 내가 너를 다 보고 있다. 나 또한 나사렛의 이름 없는 목공소에서 30년을 버텼단다.”</div>
+  <figure class="plate"><img data-lb alt="내가 너를 보고 있다" loading="lazy" src="assets/b11e8e23250698c4.webp"><figcaption>내가 너를 보고 있다 · 설교 묵상 삽화 15</figcaption></figure>
+  <p>그 음성을 듣는 순간, 사람들이 알아주지 않아 초라하고 비참해 보이던 석유 푸는 일과 눈 치우는 일이 하나님 앞에서 거행되는 가장 거룩한 <strong>‘성직(聖職)’</strong>으로 뒤바뀌었습니다.</p>
+ </article>
+
+ <article class="ch" id="sec-5">
+  <div class="ch-n">Chapter V</div>
+  <h3 class="ct">2026년 김해,<br>‘오늘의 맛디댜’들에게 보내는 하늘의 호명</h3>
+  <button class="listen" data-a="1125" data-b="1325" data-l="Ⅴ 호명">▶ 이 대목 설교 듣기 <small>18:45–22:05</small></button>
+  <figure class="plate"><img data-lb alt="동역자에게 드리는 위로" loading="lazy" src="assets/1b5fcb31e190cf88.webp"><figcaption>동역자에게 드리는 위로 · 설교 묵상 삽화 02</figcaption></figure>
+  <p class="dropcap">이 고백은 오늘날 경남 김해를 비롯한 척박한 선교 현장에서 묵묵히 땀 흘리는 여러분, 이주민 사역자들의 이야기와 그대로 맞닿아 있습니다.</p>
+  <p>김해 땅에 찾아온 수만 명의 이주민 노동자와 다문화 가정들—어떤 이는 이 땅에서 30년, 40년을 살며 된장국과 삼겹살을 먹고 자녀를 김해의 학교에 보내며 살아가지만, 여전히 이방인이자 나그네로 살아가는 그들의 깊은 상처와 눈물을 받아내는 일은 결코 화려하지 않습니다.</p>
+  <figure class="plate"><img data-lb alt="김해 이주민의 삶" loading="lazy" src="assets/13451a34d8b76ca4.webp"><figcaption>김해 이주민의 삶 · 설교 묵상 삽화 05</figcaption></figure>
+  <p>교단 총회장이나 대형 단체의 대표처럼 세상이 우러러보는 폼 나는 자리가 아니며, 거액의 후원금이 쏟아지는 곳도 아닙니다. 때로는 가장 믿고 의지했던 동역자에게 상처받고, 사무치는 외로움에 뼈를 깎는 밤을 지새우기도 합니다.</p>
+  <p>그러나 성경은 오늘 우리에게 분명하고도 단호하게 선언합니다. 우리 하나님은 광야에서 지쳐 쓰러져 울던 여인 하갈을 친히 찾아내셨던 <strong>‘엘로이(El Roi, 나를 감찰하시고 지켜보고 계시는)의 하나님’</strong>이십니다.</p>
+  <figure class="plate"><img data-lb alt="엘로이 하나님" loading="lazy" src="assets/67f6dc7a42e293e9.webp"><figcaption>엘로이 하나님 · 설교 묵상 삽화 16</figcaption></figure>
+  <p>세상은 김해의 좁은 골목길에서 따뜻한 김치와 밥을 나누고, 서툰 낯선 언어로 성경을 가르치며, 기름때 묻은 이주민들의 투박한 손을 잡아주는 여러분을 무명한 자라 여길지 모릅니다. 그러나 사도 바울이 고린도후서 6장에서 담대히 고백했듯, 우리는 세상에서는 무명한 자 같으나 하나님 앞에서는 너무나 똑똑히 알려진 <strong>‘가장 유명한 자’</strong>들입니다. 세상의 눈에는 가난하고 아무것도 없는 자 같으나, 수많은 영혼을 영적으로 부요하게 만드는 <strong>‘진짜 부요한 자’</strong>들입니다.</p>
+  <figure class="plate"><img data-lb alt="무명한 자 같으나 유명한 자" loading="lazy" src="assets/2e6d41655152ee99.webp"><figcaption>무명한 자 같으나 유명한 자 · 설교 묵상 삽화 17</figcaption></figure>
+  <div class="voice"><span>VOICE FROM HEAVEN</span><p>“김해의 사랑하는 종아, 내가 네가 흘리는 땀방울과 눈물의 전병을 다 보고 있다. 네 이름을 내가 알고, 내 생명책에 영원히 기록하였노라.”</p></div>
+  <figure class="plate"><img data-lb alt="참된 부요" loading="lazy" src="assets/ba53b9ae6b61f690.webp"><figcaption>참된 부요 · 설교 묵상 삽화 18</figcaption></figure>
+ </article>
+
+ <article class="ch" id="sec-6">
+  <div class="ch-n">Epilogue</div>
+  <h3 class="ct">결승점을 향하여</h3>
+  <button class="listen" data-a="1675" data-b="1745" data-l="Ⅵ 결승점">▶ 이 대목 설교 듣기 <small>27:55–29:05</small></button>
+  <p class="dropcap">사랑하는 사역자 여러분, 비록 당장 눈앞에 드라마틱한 열매가 보이지 않고 때로는 육신과 마음이 지쳐 무릎이 꺾일지라도, 여러분이 지금 눈물로 지키고 서 있는 그 자리는 이미 하나님 나라의 가장 영광스러운 성전입니다.</p>
+  <p>오늘 우리에게 맡겨진 일상이 비록 성전 구석에서 작은 전병 하나를 뒤집는 것처럼 단조롭고 고될지라도, 그것을 <strong>‘주님 그분을 향한 순전한 사랑’</strong>으로 감당할 때, 우리의 사역은 하늘의 제단에 바쳐지는 가장 향기로운 제물이 됩니다.</p>
+  <p>저 멀리 보이는 결승점을 바라보며 묵묵히 호흡을 고르고 달려가는 마라토너처럼, 언젠가 이 땅의 경주를 다 마치고 영광의 주님 앞에 서는 그날, 주님은 두 팔을 활짝 벌려 여러분을 꼭 안아주시며 이렇게 말씀하실 것입니다.</p>
+  <div class="pull">“잘하였도다, 착하고 충성된 종아. 네가 지극히 작은 일에 충성하였으매, 네 주인의 즐거움에 참예할지어다.”<cite>마태복음 25장 21절</cite></div>
+  <figure class="plate"><img data-lb alt="착하고 충성된 종" loading="lazy" src="assets/1824864d7cd4ae2d.webp"><figcaption>착하고 충성된 종 · 설교 묵상 삽화 20</figcaption></figure>
+  <p class="closing">오늘도 김해의 어두운 골목길을 사랑의 불빛으로 밝히며 나그네 된 영혼들을 품어 안는 여러분 모두가, 2,500년 전 예루살렘 성전을 묵묵히 지켜냈던 <strong>‘오늘의 맛디댜’</strong>들입니다. 주님의 이름으로 여러분을 축복하고 사랑합니다.</p>
+  <figure class="plate"><img data-lb alt="오늘의 맛디댜가 되십시오" loading="lazy" src="assets/c5bf79c0468d51c5.webp"><figcaption>오늘의 맛디댜가 되십시오 · 설교 묵상 삽화 19</figcaption></figure>
+ </article>
+ </div>
+ <p class="note">설교 원고 편집본이며 축어록이 아닙니다. 장별 음성 구간은 원본에 포함된 설정으로, 실제 발화와의 정확한 일치 여부는 별도 확인이 필요합니다. 삽화는 제공된 PDF의 묵상용 그림이며 실제 현장 사진과 구분됩니다. 맛디댜가 기록된 이유, 귀환 세대의 상황, 하늘의 음성 장면은 본문에 명시되지 않은 설교적 해석과 묵상 표현입니다.</p>
+</section>
+
+<section id="prayer">
+ <div class="chap"><i>02</i><span>WORSHIP</span></div>
+ <h2>함께 기도하고 함께 걷다</h2>
+ <div class="split">
+  <figure class="photo frame"><img data-lb alt="이동규 회장의 기도" loading="lazy" src="assets/10afb765265a5f23.webp"><figcaption>이동규 회장의 기도</figcaption></figure>
+  <div>
+   <p class="lead">동역자가 곁에 있다는 것은 은혜입니다.</p>
+   <p>예배는 성령의 임재와 말씀을 위한 합심기도로 시작되었습니다. 설교와 축도 후에는 동역자들의 이름과 기관을 기억하며 축복했습니다.</p>
+   <p>외국인 예배공동체, 다음세대, 유학생, 근로자, 여성과 가정을 섬기는 기관을 위해 기도했습니다. 서로 할 수 없는 일을 도우며 한 영혼과 한 가정이 일어서기를 간구했습니다.</p>
+     <button class="listen" data-a="1745" data-b="1881" data-l="기도와 축도">▶ 기도와 축도 듣기 <small>29:05–31:21</small></button>
+  </div>
+ </div>
+ <figure class="photo"><img data-lb alt="총회 예배와 말씀을 함께 듣는 동역자들" loading="lazy" src="assets/0e8c7e302643b2c1.webp"><figcaption>총회 예배와 말씀을 함께 듣는 동역자들</figcaption></figure>
+</section>
+
+<section id="report">
+ <div class="chap"><i>03</i><span>ANNUAL REPORT</span></div>
+ <h2>2026년, 함께 걸어온 길</h2>
+ <div class="stats"><div><b>6</b><span>정기모임</span></div><div><b>1</b><span>힐링캠프</span></div><div><b>8</b><span>매칭 선정 기관</span></div></div>
+ <div class="timeline">
+  <div><time>03.04</time><div><h3>국내 튀르키예 이주민 사역 특강</h3><p>김해교회 교육관</p></div></div>
+  <div><time>04.01</time><div><h3>이주민 간증</h3><p>김해캄보디아교회</p></div></div>
+  <div><time>05.06</time><div><h3>출입국 정책 및 비자 특강</h3><p>김해교회 교육관</p></div></div>
+  <div><time>06.10</time><div><h3>말씀과 분과별 나눔</h3><p>서우드글로컬센터 · 교회·센터·다음세대</p></div></div>
+  <div><time>09.02</time><div><h3>국내 인구 변화와 이주민 선교 특강</h3><p>파파동아교회</p></div></div>
+  <div><time>10.07</time><div><h3>이주민 선교 복지정책 특강</h3><p>더라이트국제교회</p></div></div>
+  <div><time>11.02–03</time><div><h3>힐링캠프</h3><p>경주 베이스캠프 · 1박 2일</p></div></div>
+ </div>
+ <details><summary>현장 서기보고 원본 사진 보기</summary><figure class="photo"><img data-lb alt="2026년 서기보고 발표자료" loading="lazy" src="assets/5284ba9aaa8e4c59.webp"><figcaption>2026년 서기보고 발표자료</figcaption></figure></details>
+ <p class="note">일정 및 기관명은 현장 발표 사진을 판독한 내용으로 원본 문서 확보 시 대조할 수 있습니다.</p>
+</section>
+
+<section id="meeting">
+ <div class="chap"><i>04</i><span>GENERAL ASSEMBLY</span></div>
+ <h2>섬김의 이름으로 세우는 조직</h2>
+ <div class="split">
+  <figure class="photo frame"><img data-lb alt="2026년 임원 및 동역자 감사 인사" loading="lazy" src="assets/d42a6d7d4d2ad541.webp"><figcaption>2026년 임원 및 동역자 감사 인사</figcaption></figure>
+  <div>
+   <span class="label">2027년 회장 섬김이</span>
+   <div class="big">이동규 선교사</div>
+   <p>최다 득표 방식으로 회장 연임이 결정되었습니다. 후보자들의 현실적 사정을 존중하며 투표를 진행했습니다.</p>
+   <p>2026년 회장 이동규 · 서기 오현석 · 회계 안명수</p>
+   <p class="note">2027년 서기·회계 및 정확한 득표수는 추가 확인 후 반영합니다.</p>
+  </div>
+ </div>
+ <div class="three">
+  <article class="card"><h3>회계보고</h3><p>회비 및 헌금에 대한 감사와 재정 운영 보고가 있었습니다. 결산 수치는 원본 확보 후 반영합니다.</p></article>
+  <article class="card"><h3>회칙 확인</h3><p>유닛별 월 회비 1만 원 이상, 연 4회 이상 참석 및 회비 납부를 정회원 기준으로 안내했습니다.</p></article>
+  <article class="card"><h3>회장 후보</h3><p>정회원이며 김해에서 5년 이상 사역한 사람. 회장은 매년 선출하고 서기와 회계는 회장이 지명합니다.</p></article>
+ </div>
+ <details><summary>회장 당선 발표 현장 보기</summary><figure class="photo"><img data-lb alt="이동규 선교사 회장 당선 발표" loading="lazy" src="assets/7cd3d11406cffcc8.webp"><figcaption>이동규 선교사 회장 당선 발표</figcaption></figure></details>
+</section>
+
+<section id="future">
+ <div class="chap"><i>05</i><span>NEXT CHAPTER</span></div>
+ <h2>2027년, 서로의 부족함을 채우다</h2>
+ <p class="lead">한 기관이 모든 일을 할 수는 없습니다. 그러나 함께라면 더 많은 영혼을 섬길 수 있습니다.</p>
+ <div class="three">
+  <article class="card"><small>보고된 사업</small><h3>지역교회 1:1 매칭</h3><p>8개 선교기관 선정. 재정, 기도, 인적 자원의 연결을 추진합니다.</p></article>
+  <article class="card"><small>총회 광고</small><h3>12월 5일 성탄행사</h3><p>오후 3시 거리행진, 3시 30분 공연, 5시 점등예배 및 음식 나눔. 협의회 공연 5팀, 음식 부스 3곳.</p></article>
+  <article class="card"><small>편집자 제안 · 미결의</small><h3>지속 가능한 연합</h3><p>기관별 전문성 공유, 상호 의뢰, 사역자 돌봄, 한국어·취업·비자 전문기관 연결을 단계적으로 추진할 것을 제안합니다.</p></article>
+ </div>
+</section>
+
+<section id="people">
+ <div class="chap"><i>06</i><span>FELLOWSHIP</span></div>
+ <h2>함께 걸어온 이름들</h2>
+ <figure class="photo"><img data-lb alt="2026년 12월 2일 김해제일교회 총회 기념사진" loading="lazy" src="assets/e35d11e8626e3612.webp"><figcaption>2026년 12월 2일 김해제일교회 총회 기념사진</figcaption></figure>
+ <ul class="names"><li>이동규 회장</li><li>홍기출 선교사</li><li>오현석 서기</li><li>안명수 회계</li><li>양미진 선교사</li><li>김철호 목사</li><li>옥기철 목사</li><li>이선애 사모</li><li>정규호 선교사</li><li>윤신혜 선교사</li><li>한진준 목사</li><li>이애란 사모</li><li>성현숙 목사</li><li>김영진 장로</li><li>신동관 선교사</li><li>김상홍 선교사</li><li>조지한 선교사</li><li>박카스 선교사</li></ul>
+ <p class="note">사용자가 제공한 참석 명단 18명이며 사진 속 위치와 연결하지 않았습니다.</p>
+</section>
+
+<section id="meditation">
+ <div class="chap"><i>07</i><span>REFLECTION</span></div>
+ 
+ <h2>오늘, 나의 전병은 무엇입니까?</h2>
+ <div class="pull">오늘의 맛디댜가 되십시오.<cite>총회 설교의 마지막 권면</cite></div>
+ <p>주님께 맡겨진 작은 일에 충성하며 결승점까지 달려가게 하소서.</p>
+ <div class="chips">
+  <button class="btn" data-prompt="주님, 아무도 알아주지 않는 수고에도 충성하게 하소서.">작은 일에 충성</button>
+  <button class="btn" data-prompt="주님, 나그네 된 한 영혼을 사랑으로 품게 하소서.">한 영혼을 위해</button>
+  <button class="btn" data-prompt="주님, 동역자의 부족함을 채우는 겸손을 주소서.">연합과 겸손</button>
+ </div>
+ <label for="name">이름 또는 사역지<input id="name" placeholder="선택 입력"></label>
+ <label for="memo">나의 기도와 결단<textarea id="memo" placeholder="오늘의 묵상을 남겨보세요" rows="4"></textarea></label>
+ <div class="chips"><button class="btn" id="save">이 기기에 저장</button><button class="btn" id="copy">묵상 복사</button></div>
+ <p class="note" id="status" role="status">개인 묵상은 외부로 전송되지 않습니다.</p>
+ <div class="story"><div class="label">ALL ILLUSTRATIONS / 삽화 모아보기 · 눌러서 크게 보기</div><div class="gallery-all" id="all"></div></div>
+</section>
+</main>
+
+<footer><div class="serif">좋은 만남 · 좋은 연결 · 좋은 연합 · 좋은 시너지</div><small>총회 녹취 및 제공 사진 기반 편집본 · 2026.12.02</small><a class="home-footer" href="https://elimg.kr/">엘림G 사역 홈페이지 ↗</a><p style="margin:1rem auto;text-align:center;font-size:.85em">엘림G 글로컬 선교 아카이브 · 총회 현장 기록 및 말씀 묵상 편집본 · 협의회 공식 홈페이지와 별도 운영</p></footer>
+
+<div id="mini"><button class="play" id="mpp" aria-label="재생/멈춤">❚❚</button><span id="mlab"></span><button class="btn" id="mx" aria-label="닫기">×</button></div>
+<dialog id="toc-d">
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="margin:0">읽기 목차</h3><button class="btn" id="tclose">닫기 ×</button></div>
+ <a href="#sec-1"><i>Ⅰ</i>불 꺼지지 않는 김해의 어느 밤</a><a href="#sec-2"><i>Ⅱ</i>2,500년 전의 데자뷔</a><a href="#sec-3"><i>Ⅲ</i>화덕 앞의 무명인, 맛디댜</a><a href="#sec-4"><i>Ⅳ</i>영하 20도 대관령의 눈물</a><a href="#sec-5"><i>Ⅴ</i>오늘의 맛디댜들에게 보내는 호명</a><a href="#sec-6"><i>Ⅵ</i>결승점을 향하여</a><a href="#prayer"><i>02</i>함께 기도하고 함께 걷다</a><a href="#report"><i>03</i>2026년, 함께 걸어온 길</a><a href="#meeting"><i>04</i>섬김의 이름으로 세우는 조직</a><a href="#future"><i>05</i>2027년, 서로의 부족함을 채우다</a><a href="#people"><i>06</i>함께 걸어온 이름들</a><a href="#meditation"><i>07</i>오늘, 나의 전병은 무엇입니까?</a>
+</dialog>
+
+<dialog id="lb">
+ <div class="bar"><span id="lbc"></span><button class="btn" id="lbx">닫기 ×</button></div>
+ <img id="lbi" alt="">
+ <div class="nv"><button class="btn" id="lbp" aria-label="이전">← 이전</button><p id="lbt"></p><button class="btn" id="lbn" aria-label="다음">다음 →</button></div>
+</dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+const root=document.documentElement;
+addEventListener("scroll",()=>{$("progress").style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+"%"},{passive:true});
+$("toc").onclick=()=>$("toc-d").showModal();$("tclose").onclick=()=>$("toc-d").close();
+document.querySelectorAll("#toc-d a").forEach(a=>a.onclick=()=>$("toc-d").close());
+$("theme").onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;root.dataset.theme=dark?"light":"dark"};
+let size=17;const setSize=n=>{size=Math.max(14,Math.min(24,n));root.style.setProperty("--fs",size+"px")};
+$("minus").onclick=()=>setSize(size-1);$("plus").onclick=()=>setSize(size+1);
+/* 삽화 가로 스크롤 */
+document.querySelectorAll(".story[data-rail]").forEach(s=>{const r=s.querySelector(".rail");const step=d=>r.scrollBy({left:d*r.clientWidth*.8,behavior:"smooth"});
+ s.querySelector(".prev").onclick=()=>step(-1);s.querySelector(".next").onclick=()=>step(1)});
+/* 확대 보기 */
+const imgs=[...document.querySelectorAll("img[data-lb]")];let cur=0;const lb=$("lb");
+const all=$("all");imgs.filter(i=>i.closest(".plate")).forEach(i=>{const c=new Image();c.src=i.src;c.alt=i.alt;c.loading="lazy";c.onclick=()=>show(imgs.indexOf(i));all.appendChild(c)});
+function show(i){cur=(i+imgs.length)%imgs.length;const m=imgs[cur];$("lbi").src=m.src;$("lbi").alt=m.alt;$("lbt").textContent=m.alt;$("lbc").textContent=(cur+1)+" / "+imgs.length;if(!lb.open)lb.showModal()}
+imgs.forEach((m,i)=>{m.tabIndex=0;m.onclick=()=>show(i);m.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();show(i)}}});
+$("lbx").onclick=()=>lb.close();$("lbp").onclick=()=>show(cur-1);$("lbn").onclick=()=>show(cur+1);
+lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
+addEventListener("keydown",e=>{if(!lb.open)return;if(e.key==="ArrowLeft")show(cur-1);if(e.key==="ArrowRight")show(cur+1)});
+
+/* 설교 녹음 */
+(()=>{const au=$("au"),pp=$("pp"),sk=$("seek"),mini=$("mini"),mpp=$("mpp");let seg=null,lab="";
+const f=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+const L=[...document.querySelectorAll(".listen")],C=[...document.querySelectorAll("#chs button")];
+function ui(){const pl=!au.paused;pp.textContent=pl?"❚❚":"▶";mpp.textContent=pl?"❚❚":"▶";mini.classList.toggle("show",pl||mini.dataset.keep==="1");
+ L.forEach(b=>{const on=seg&&+b.dataset.a===seg.a&&pl;b.classList.toggle("on",!!on);b.firstChild.textContent=on?"❚❚ 멈춤 ":"▶ "+(b.dataset.l==="현장 본문 봉독"?"현장 봉독 듣기 ":b.dataset.l==="기도와 축도"?"기도와 축도 듣기 ":"이 대목 설교 듣기 ")});}
+function go(t,play){const s=()=>{au.currentTime=t;if(play)au.play().catch(()=>{});};au.readyState>=1?s():(au.addEventListener("loadedmetadata",s,{once:true}),au.load())}
+L.forEach(b=>b.onclick=()=>{const a=+b.dataset.a,e=+b.dataset.b;if(seg&&seg.a===a&&!au.paused){au.pause();return}
+ seg={a,b:e};lab=b.dataset.l;$("mlab").textContent="설교 녹음 · "+lab;mini.dataset.keep="1";go(a,true)});
+pp.onclick=mpp.onclick=()=>{if(au.paused){au.play().catch(()=>{})}else au.pause()};
+C.forEach(b=>b.onclick=()=>{seg=null;lab=b.textContent.split(" · ")[0];$("mlab").textContent="설교 녹음 · "+lab;mini.dataset.keep="1";go(+b.dataset.s,true)});
+sk.oninput=()=>{seg=null;go(+sk.value,false)};
+$("mx").onclick=()=>{au.pause();mini.dataset.keep="0";mini.classList.remove("show")};
+au.addEventListener("error",()=>{$("mlab").textContent="녹음을 재생할 수 없습니다";mini.classList.add("show")});au.addEventListener("timeupdate",()=>{const t=au.currentTime;if(seg&&t>=seg.b){au.pause();seg=null}
+ sk.value=t;$("t0").textContent=f(t);let cur=-1;C.forEach((b,i)=>{if(t>=+b.dataset.s)cur=i});C.forEach((b,i)=>b.classList.toggle("on",i===cur&&!au.paused))});
+["play","pause","ended"].forEach(e=>au.addEventListener(e,ui));ui()})();
+/* 묵상 */
+document.querySelectorAll("[data-prompt]").forEach(b=>b.onclick=()=>{$("memo").value=b.dataset.prompt;$("memo").focus()});
+try{const m=JSON.parse(localStorage.getItem("gimhae26memo")||"null");if(m){$("name").value=m.name;$("memo").value=m.memo}}catch(e){}
+$("save").onclick=()=>{try{localStorage.setItem("gimhae26memo",JSON.stringify({name:$("name").value,memo:$("memo").value}));$("status").textContent="이 브라우저에 저장했습니다."}catch(e){$("status").textContent="저장이 제한된 환경입니다. 복사 기능을 이용해 주세요."}};
+$("copy").onclick=async()=>{const t=$("memo").value;try{await navigator.clipboard.writeText(t);$("status").textContent="복사했습니다."}catch(e){$("memo").select();$("status").textContent="선택한 내용을 직접 복사해 주세요."}};
+</script>
+</body>
+</html>
