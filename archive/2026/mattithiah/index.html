@@ -4,14 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>오늘의 맛디댜 | 엘림G 글로컬 선교 아카이브</title>
-<meta name="description" content="2026년 12월 2일 김해제일교회에서 열린 정기총회. 말씀과 설교 녹음, 현장 사진, 묵상을 함께 나눕니다.">
+<meta name="description" content="2026 김해이주민선교협의회 정기총회 기념 · 역대상 9:31 설교 전문과 녹음, 총회 기록을 한 권에 담았습니다.">
+<link rel="canonical" href="https://elimg.kr/archive/2026/mattithiah/">
 <meta property="og:type" content="article">
+<meta property="og:site_name" content="엘림G 글로컬 선교 아카이브">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="오늘의 맛디댜 | 김해이주민선교협의회 2026 정기총회">
-<meta property="og:description" content="2026년 12월 2일 김해제일교회에서 열린 정기총회. 말씀과 설교 녹음, 현장 사진, 묵상을 함께 나눕니다.">
+<meta property="og:title" content="오늘의 맛디댜">
+<meta property="og:description" content="이름 없이 맡은 자리를 지킨 사람 · 역대상 9:31 설교 전문 · 설교 녹음 · 2026 총회 기록">
 <meta property="og:url" content="https://elimg.kr/archive/2026/mattithiah/">
-<meta property="og:image" content="https://elimg.kr/archive/2026/mattithiah/assets/0a10b3b197d47ece.webp">
-<meta property="og:image:alt" content="오늘의 맛디댜 매거진 표지 삽화">
+<meta property="og:image" content="https://elimg.kr/archive/2026/mattithiah/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://elimg.kr/archive/2026/mattithiah/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;800&family=Noto+Sans+KR:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
 <style>
@@ -205,6 +210,7 @@ dialog::backdrop{background:rgba(5,6,10,.82)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{nav.bar,#progress,.arrows,.chips,dialog,details:not([open]) figure{display:none}.cover{background:#fff;color:#000}.cover::before,.cover::after{display:none}.rail{flex-wrap:wrap;overflow:visible}}
 .council-link{text-decoration:none;white-space:nowrap}.home-footer{display:inline-block;margin:20px 0;color:#e9dfc9;text-decoration:none;border:1px solid #b8964f;padding:8px 18px;border-radius:999px}
+.share{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 4px}.share .btn{font-size:.82rem;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}#cpM{font-size:.8rem;color:var(--brass)}
 </style>
 </head>
 <body>
@@ -255,6 +261,7 @@ dialog::backdrop{background:rgba(5,6,10,.82)}
   <div class="pl-m"><button class="play" id="pp" aria-label="재생">▶</button><div class="seek"><input type="range" id="seek" min="0" max="1881" value="0" step="1" aria-label="재생 위치"><div class="tm"><span id="t0">0:00</span><span id="t1">31:21</span></div></div></div>
   <div class="pl-ch" id="chs"><button data-s="25">서론 · 0:25</button><button data-s="170">포로 귀환 · 2:50</button><button data-s="525">맛디댜 · 8:45</button><button data-s="960">사역자의 갈등 · 16:00</button><button data-s="1125">무명한 자 · 18:45</button><button data-s="1325">대관령 · 22:05</button><button data-s="1675">결승점 · 27:55</button><button data-s="1745">기도·축도 · 29:05</button></div>
  </div>
+  <div class="share" id="share"><button class="btn" id="cpA" type="button">설교 링크 복사</button><button class="btn" id="cpC" type="button">위로의 대목(무명한 자)부터 링크 복사</button><button class="btn" id="cpB" type="button">지금 재생 위치 링크 복사</button><span id="cpM" role="status" aria-live="polite"></span></div>
  <p class="note">녹음은 포로 귀환 → 맛디댜 → 사역자의 갈등 → 무명한 자 → 대관령 → 결승점 순으로 전해집니다. 아래 원고는 장면별로 정리한 편집본이어서 순서가 다르며, 각 장의 듣기 단추가 해당 대목으로 연결됩니다. 시간 구간은 대략의 위치입니다.</p>
 
  <div class="sermon">
@@ -501,6 +508,15 @@ document.querySelectorAll("[data-prompt]").forEach(b=>b.onclick=()=>{$("memo").v
 try{const m=JSON.parse(localStorage.getItem("gimhae26memo")||"null");if(m){$("name").value=m.name;$("memo").value=m.memo}}catch(e){}
 $("save").onclick=()=>{try{localStorage.setItem("gimhae26memo",JSON.stringify({name:$("name").value,memo:$("memo").value}));$("status").textContent="이 브라우저에 저장했습니다."}catch(e){$("status").textContent="저장이 제한된 환경입니다. 복사 기능을 이용해 주세요."}};
 $("copy").onclick=async()=>{const t=$("memo").value;try{await navigator.clipboard.writeText(t);$("status").textContent="복사했습니다."}catch(e){$("memo").select();$("status").textContent="선택한 내용을 직접 복사해 주세요."}};
+(function(){var B='https://elimg.kr/archive/2026/mattithiah/',au=document.getElementById('au'),m=document.getElementById('cpM');
+function say(t){m.textContent=t;setTimeout(function(){m.textContent=''},2200)}
+function cp(u){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){say('링크를 복사했습니다')},function(){prompt('링크를 복사하세요',u)})}else{prompt('링크를 복사하세요',u)}}
+document.getElementById('cpA').onclick=function(){cp(B+'#message')};
+document.getElementById('cpC').onclick=function(){cp(B+'#t=1125')};
+document.getElementById('cpB').onclick=function(){cp(B+'#t='+Math.floor(au.currentTime||0))};
+var x=/^#t=(\d+)$/.exec(location.hash);if(x){var s=+x[1],go=function(){try{au.currentTime=s}catch(e){}};document.getElementById('message').scrollIntoView();if(au.readyState>0)go();else au.addEventListener('loadedmetadata',go,{once:true})}
+})();
 </script>
+<div style="text-align:center;padding:28px 16px 40px;font-size:.85rem;color:var(--muted)"><a href="/archive/">← 엘림G 글로컬 선교 아카이브</a> · <a href="https://elimg.kr/">elimg.kr</a></div>
 </body>
 </html>
