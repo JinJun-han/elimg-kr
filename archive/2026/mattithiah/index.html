@@ -213,6 +213,7 @@ dialog::backdrop{background:rgba(5,6,10,.82)}
 .share{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 4px}.share .btn{font-size:.82rem;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}#cpM{font-size:.8rem;color:var(--brass)}
 .yt{margin:10px 0 4px;max-width:560px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--deep,#10131c)}.yt button{width:100%;height:100%;border:0;background:linear-gradient(135deg,#10131c,#2a2f3f);color:#f1ece0;font-size:1rem;cursor:pointer}.yt iframe{width:100%;height:100%;border:0}
 .song{margin:18px 0;padding:18px 20px;border:1px solid var(--line);border-left:3px solid var(--brass);border-radius:12px;background:var(--surface)}.song h3{margin:.2em 0 .3em}.song .label{font-size:.72rem;letter-spacing:.16em;color:var(--brass)}.song small{display:block;margin-top:8px;color:var(--muted)}
+.bridge{margin:22px 0;padding:16px 20px;border-radius:12px;background:linear-gradient(135deg,rgba(184,150,79,.14),rgba(184,150,79,.04));border:1px solid var(--line)}.bridge .label{font-size:.72rem;letter-spacing:.16em;color:var(--brass)}.bridge p{margin:.4em 0 .8em}.bridge.hot{box-shadow:0 0 0 2px var(--brass-soft)}
 </style>
 </head>
 <body>
@@ -357,6 +358,7 @@ dialog::backdrop{background:rgba(5,6,10,.82)}
   <div class="pull">“잘하였도다, 착하고 충성된 종아. 네가 지극히 작은 일에 충성하였으매, 네 주인의 즐거움에 참예할지어다.”<cite>마태복음 25장 21절</cite></div>
   <figure class="plate"><img data-lb alt="착하고 충성된 종" loading="lazy" src="assets/1824864d7cd4ae2d.webp"><figcaption>착하고 충성된 종 · 설교 묵상 삽화 20</figcaption></figure>
   <p class="closing">오늘도 김해의 어두운 골목길을 사랑의 불빛으로 밝히며 나그네 된 영혼들을 품어 안는 여러분 모두가, 2,500년 전 예루살렘 성전을 묵묵히 지켜냈던 <strong>‘오늘의 맛디댜’</strong>들입니다. 주님의 이름으로 여러분을 축복하고 사랑합니다.</p>
+  <div class="bridge" id="bridge"><div class="label">이어서 · NEXT</div><p>주님이 두 팔을 벌려 안아 주신다는 말씀의 끝에서, 먼저 기다리시는 아버지의 찬양으로 이어집니다.</p><a class="btn tosong" href="#song">♪ 찬양으로 이어서 듣기 · 4분 미만</a></div>
   <figure class="plate"><img data-lb alt="오늘의 맛디댜가 되십시오" loading="lazy" src="assets/c5bf79c0468d51c5.webp"><figcaption>오늘의 맛디댜가 되십시오 · 설교 묵상 삽화 19</figcaption></figure>
  </article>
  </div>
@@ -530,6 +532,7 @@ var x=/^#t=(\d+)$/.exec(location.hash);if(x){var s=+x[1],go=function(){try{au.cu
 (function(){function load(ap){var d=document.getElementById('yt2');if(!d||d.querySelector('iframe'))return;var au=document.getElementById('au');try{au&&au.pause()}catch(e){}d.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/ihf0_1Qxrsc'+(ap?'?autoplay=1':'')+'" title="먼저 기다리신 아버지" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.tosong');if(!a)return;e.preventDefault();var t=document.getElementById('toc-d');try{if(t&&t.open)t.close()}catch(x){}var s=document.getElementById('song');if(s)s.scrollIntoView({behavior:'smooth',block:'center'});load(true)});
 if(location.hash==='#song'){var s=document.getElementById('song');if(s)s.scrollIntoView({block:'center'});load(false)}})();
+(function(){var a=document.getElementById('au'),b=document.getElementById('bridge');if(!a||!b)return;a.addEventListener('ended',function(){b.classList.add('hot');b.scrollIntoView({behavior:'smooth',block:'center'})})})();
 </script>
 <div style="text-align:center;padding:28px 16px 40px;font-size:.85rem;color:var(--muted)"><a href="/archive/">← 엘림G 글로컬 선교 아카이브</a> · <a href="https://elimg.kr/">elimg.kr</a></div>
 </body>
