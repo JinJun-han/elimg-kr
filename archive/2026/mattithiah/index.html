@@ -212,6 +212,7 @@ dialog::backdrop{background:rgba(5,6,10,.82)}
 .council-link{text-decoration:none;white-space:nowrap}.home-footer{display:inline-block;margin:20px 0;color:#e9dfc9;text-decoration:none;border:1px solid #b8964f;padding:8px 18px;border-radius:999px}
 .share{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 4px}.share .btn{font-size:.82rem;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}#cpM{font-size:.8rem;color:var(--brass)}
 .yt{margin:10px 0 4px;max-width:560px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--deep,#10131c)}.yt button{width:100%;height:100%;border:0;background:linear-gradient(135deg,#10131c,#2a2f3f);color:#f1ece0;font-size:1rem;cursor:pointer}.yt iframe{width:100%;height:100%;border:0}
+.song{margin:18px 0;padding:18px 20px;border:1px solid var(--line);border-left:3px solid var(--brass);border-radius:12px;background:var(--surface)}.song h3{margin:.2em 0 .3em}.song .label{font-size:.72rem;letter-spacing:.16em;color:var(--brass)}.song small{display:block;margin-top:8px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -440,6 +441,13 @@ dialog::backdrop{background:rgba(5,6,10,.82)}
  <h2>오늘, 나의 전병은 무엇입니까?</h2>
  <div class="pull">오늘의 맛디댜가 되십시오.<cite>총회 설교의 마지막 권면</cite></div>
  <p>주님께 맡겨진 작은 일에 충성하며 결승점까지 달려가게 하소서.</p>
+ <div class="song" id="song">
+  <div class="label">ADVENT HYMN · 대림절 묵상 찬양</div>
+  <h3>먼저 기다리신 아버지</h3>
+  <p>말씀을 듣고 난 뒤, 오늘 하루의 수고를 내려놓으며 들어 보십시오. 아무도 알아주지 않는 자리에서 지친 걸음으로 돌아오는 이를 아버지가 먼저 달려가 품으신다는 누가복음 15장 11~32절의 고백을, 대림절의 촛불(소망·평화·기쁨·사랑)과 함께 담은 찬양입니다.</p>
+  <div class="yt" id="yt2"><button type="button" id="ytb2" aria-label="먼저 기다리신 아버지 찬양 재생">▶ 찬양 듣기 · 먼저 기다리신 아버지</button></div>
+  <small>제작: CBMC 김해한마음지회 / 엘림G브릿지 · <a href="https://youtu.be/ihf0_1Qxrsc" target="_blank" rel="noopener">유튜브에서 보기 →</a></small>
+ </div>
  <div class="chips">
   <button class="btn" data-prompt="주님, 아무도 알아주지 않는 수고에도 충성하게 하소서.">작은 일에 충성</button>
   <button class="btn" data-prompt="주님, 나그네 된 한 영혼을 사랑으로 품게 하소서.">한 영혼을 위해</button>
@@ -518,6 +526,7 @@ document.getElementById('cpB').onclick=function(){cp(B+'#t='+Math.floor(au.curre
 var x=/^#t=(\d+)$/.exec(location.hash);if(x){var s=+x[1],go=function(){try{au.currentTime=s}catch(e){}};document.getElementById('message').scrollIntoView();if(au.readyState>0)go();else au.addEventListener('loadedmetadata',go,{once:true})}
 })();
 (function(){var b=document.getElementById('ytb');if(!b)return;b.onclick=function(){var d=document.getElementById('yt');d.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/nMaUxBIy5FA?autoplay=1" title="힐링캠프 영상" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>'}})();
+(function(){var b=document.getElementById('ytb2');if(!b)return;b.onclick=function(){var au=document.getElementById('au');try{au&&au.pause()}catch(e){}document.getElementById('yt2').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/ihf0_1Qxrsc?autoplay=1" title="먼저 기다리신 아버지" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>'}})();
 </script>
 <div style="text-align:center;padding:28px 16px 40px;font-size:.85rem;color:var(--muted)"><a href="/archive/">← 엘림G 글로컬 선교 아카이브</a> · <a href="https://elimg.kr/">elimg.kr</a></div>
 </body>
