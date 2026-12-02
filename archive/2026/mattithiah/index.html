@@ -263,7 +263,7 @@ dialog::backdrop{background:rgba(5,6,10,.82)}
   <div class="pl-m"><button class="play" id="pp" aria-label="재생">▶</button><div class="seek"><input type="range" id="seek" min="0" max="1881" value="0" step="1" aria-label="재생 위치"><div class="tm"><span id="t0">0:00</span><span id="t1">31:21</span></div></div></div>
   <div class="pl-ch" id="chs"><button data-s="25">서론 · 0:25</button><button data-s="170">포로 귀환 · 2:50</button><button data-s="525">맛디댜 · 8:45</button><button data-s="960">사역자의 갈등 · 16:00</button><button data-s="1125">무명한 자 · 18:45</button><button data-s="1325">대관령 · 22:05</button><button data-s="1675">결승점 · 27:55</button><button data-s="1745">기도·축도 · 29:05</button></div>
  </div>
-  <div class="share" id="share"><button class="btn" id="cpA" type="button">설교 링크 복사</button><button class="btn" id="cpC" type="button">위로의 대목(무명한 자)부터 링크 복사</button><button class="btn" id="cpB" type="button">지금 재생 위치 링크 복사</button><span id="cpM" role="status" aria-live="polite"></span></div>
+  <div class="share" id="share"><button class="btn" id="cpA" type="button">설교 링크 복사</button><button class="btn" id="cpC" type="button">위로의 대목(무명한 자)부터 링크 복사</button><button class="btn" id="cpB" type="button">지금 재생 위치 링크 복사</button><a class="btn tosong" href="#song">♪ 대림절 찬양 바로 듣기</a><span id="cpM" role="status" aria-live="polite"></span></div>
  <p class="note">녹음은 포로 귀환 → 맛디댜 → 사역자의 갈등 → 무명한 자 → 대관령 → 결승점 순으로 전해집니다. 아래 원고는 장면별로 정리한 편집본이어서 순서가 다르며, 각 장의 듣기 단추가 해당 대목으로 연결됩니다. 시간 구간은 대략의 위치입니다.</p>
 
  <div class="sermon">
@@ -466,7 +466,7 @@ dialog::backdrop{background:rgba(5,6,10,.82)}
 <div id="mini"><button class="play" id="mpp" aria-label="재생/멈춤">❚❚</button><span id="mlab"></span><button class="btn" id="mx" aria-label="닫기">×</button></div>
 <dialog id="toc-d">
  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="margin:0">읽기 목차</h3><button class="btn" id="tclose">닫기 ×</button></div>
- <a href="#sec-1"><i>Ⅰ</i>불 꺼지지 않는 김해의 어느 밤</a><a href="#sec-2"><i>Ⅱ</i>2,500년 전의 데자뷔</a><a href="#sec-3"><i>Ⅲ</i>화덕 앞의 무명인, 맛디댜</a><a href="#sec-4"><i>Ⅳ</i>영하 20도 대관령의 눈물</a><a href="#sec-5"><i>Ⅴ</i>오늘의 맛디댜들에게 보내는 호명</a><a href="#sec-6"><i>Ⅵ</i>결승점을 향하여</a><a href="#prayer"><i>02</i>함께 기도하고 함께 걷다</a><a href="#report"><i>03</i>2026년, 함께 걸어온 길</a><a href="#meeting"><i>04</i>섬김의 이름으로 세우는 조직</a><a href="#future"><i>05</i>2027년, 서로의 부족함을 채우다</a><a href="#people"><i>06</i>함께 걸어온 이름들</a><a href="#meditation"><i>07</i>오늘, 나의 전병은 무엇입니까?</a>
+ <a href="#sec-1"><i>Ⅰ</i>불 꺼지지 않는 김해의 어느 밤</a><a href="#sec-2"><i>Ⅱ</i>2,500년 전의 데자뷔</a><a href="#sec-3"><i>Ⅲ</i>화덕 앞의 무명인, 맛디댜</a><a href="#sec-4"><i>Ⅳ</i>영하 20도 대관령의 눈물</a><a href="#sec-5"><i>Ⅴ</i>오늘의 맛디댜들에게 보내는 호명</a><a href="#sec-6"><i>Ⅵ</i>결승점을 향하여</a><a href="#prayer"><i>02</i>함께 기도하고 함께 걷다</a><a href="#report"><i>03</i>2026년, 함께 걸어온 길</a><a href="#meeting"><i>04</i>섬김의 이름으로 세우는 조직</a><a href="#future"><i>05</i>2027년, 서로의 부족함을 채우다</a><a href="#people"><i>06</i>함께 걸어온 이름들</a><a href="#meditation"><i>07</i>오늘, 나의 전병은 무엇입니까?</a><a class="tosong" href="#song"><i>♪</i>대림절 찬양 · 먼저 기다리신 아버지</a>
 </dialog>
 
 <dialog id="lb">
@@ -527,6 +527,9 @@ var x=/^#t=(\d+)$/.exec(location.hash);if(x){var s=+x[1],go=function(){try{au.cu
 })();
 (function(){var b=document.getElementById('ytb');if(!b)return;b.onclick=function(){var d=document.getElementById('yt');d.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/nMaUxBIy5FA?autoplay=1" title="힐링캠프 영상" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>'}})();
 (function(){var b=document.getElementById('ytb2');if(!b)return;b.onclick=function(){var au=document.getElementById('au');try{au&&au.pause()}catch(e){}document.getElementById('yt2').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/ihf0_1Qxrsc?autoplay=1" title="먼저 기다리신 아버지" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>'}})();
+(function(){function load(ap){var d=document.getElementById('yt2');if(!d||d.querySelector('iframe'))return;var au=document.getElementById('au');try{au&&au.pause()}catch(e){}d.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/ihf0_1Qxrsc'+(ap?'?autoplay=1':'')+'" title="먼저 기다리신 아버지" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.tosong');if(!a)return;e.preventDefault();var t=document.getElementById('toc-d');try{if(t&&t.open)t.close()}catch(x){}var s=document.getElementById('song');if(s)s.scrollIntoView({behavior:'smooth',block:'center'});load(true)});
+if(location.hash==='#song'){var s=document.getElementById('song');if(s)s.scrollIntoView({block:'center'});load(false)}})();
 </script>
 <div style="text-align:center;padding:28px 16px 40px;font-size:.85rem;color:var(--muted)"><a href="/archive/">← 엘림G 글로컬 선교 아카이브</a> · <a href="https://elimg.kr/">elimg.kr</a></div>
 </body>
