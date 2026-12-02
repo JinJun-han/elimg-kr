@@ -211,6 +211,7 @@ dialog::backdrop{background:rgba(5,6,10,.82)}
 @media print{nav.bar,#progress,.arrows,.chips,dialog,details:not([open]) figure{display:none}.cover{background:#fff;color:#000}.cover::before,.cover::after{display:none}.rail{flex-wrap:wrap;overflow:visible}}
 .council-link{text-decoration:none;white-space:nowrap}.home-footer{display:inline-block;margin:20px 0;color:#e9dfc9;text-decoration:none;border:1px solid #b8964f;padding:8px 18px;border-radius:999px}
 .share{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 4px}.share .btn{font-size:.82rem;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}#cpM{font-size:.8rem;color:var(--brass)}
+.yt{margin:10px 0 4px;max-width:560px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--deep,#10131c)}.yt button{width:100%;height:100%;border:0;background:linear-gradient(135deg,#10131c,#2a2f3f);color:#f1ece0;font-size:1rem;cursor:pointer}.yt iframe{width:100%;height:100%;border:0}
 </style>
 </head>
 <body>
@@ -387,7 +388,7 @@ dialog::backdrop{background:rgba(5,6,10,.82)}
   <div><time>06.10</time><div><h3>말씀과 분과별 나눔</h3><p>서우드글로컬센터 · 교회·센터·다음세대</p></div></div>
   <div><time>09.02</time><div><h3>국내 인구 변화와 이주민 선교 특강</h3><p>파파동아교회</p></div></div>
   <div><time>10.07</time><div><h3>이주민 선교 복지정책 특강</h3><p>더라이트국제교회</p></div></div>
-  <div><time>11.02–03</time><div><h3>힐링캠프</h3><p>경주 베이스캠프 · 1박 2일</p><p><a href="https://gimhae-mission-council.kodhjj.chatgpt.site/book/" target="_blank" rel="noopener">힐링캠프 디지털북 보기 →</a> · <a href="https://youtu.be/nMaUxBIy5FA" target="_blank" rel="noopener">영상 보기 →</a></p></div></div>
+  <div><time>11.02–03</time><div><h3>힐링캠프</h3><p>경주 베이스캠프 · 1박 2일</p><p><a href="https://gimhae-mission-council.kodhjj.chatgpt.site/book/" target="_blank" rel="noopener">힐링캠프 디지털북 보기 →</a> · <a href="https://youtu.be/nMaUxBIy5FA" target="_blank" rel="noopener">유튜브에서 보기 →</a></p><div class="yt" id="yt"><button type="button" id="ytb" aria-label="힐링캠프 영상 재생">▶ 힐링캠프 영상 보기</button></div></div></div>
  </div>
  <details><summary>현장 서기보고 원본 사진 보기</summary><figure class="photo"><img data-lb alt="2026년 서기보고 발표자료" loading="lazy" src="assets/5284ba9aaa8e4c59.webp"><figcaption>2026년 서기보고 발표자료</figcaption></figure></details>
  <p class="note">일정 및 기관명은 현장 발표 사진을 판독한 내용으로 원본 문서 확보 시 대조할 수 있습니다.</p>
@@ -516,6 +517,7 @@ document.getElementById('cpC').onclick=function(){cp(B+'#t=1125')};
 document.getElementById('cpB').onclick=function(){cp(B+'#t='+Math.floor(au.currentTime||0))};
 var x=/^#t=(\d+)$/.exec(location.hash);if(x){var s=+x[1],go=function(){try{au.currentTime=s}catch(e){}};document.getElementById('message').scrollIntoView();if(au.readyState>0)go();else au.addEventListener('loadedmetadata',go,{once:true})}
 })();
+(function(){var b=document.getElementById('ytb');if(!b)return;b.onclick=function(){var d=document.getElementById('yt');d.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/nMaUxBIy5FA?autoplay=1" title="힐링캠프 영상" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>'}})();
 </script>
 <div style="text-align:center;padding:28px 16px 40px;font-size:.85rem;color:var(--muted)"><a href="/archive/">← 엘림G 글로컬 선교 아카이브</a> · <a href="https://elimg.kr/">elimg.kr</a></div>
 </body>
